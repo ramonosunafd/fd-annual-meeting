@@ -1,6 +1,7 @@
 // Lets the app open with no signal. Always tries the network first, so updates arrive.
-const CACHE = "fd27-v1";
-const FILES = ["./", "index.html", "config.js", "manifest.webmanifest", "icon.png"];
+const CACHE = "fd27-v2";
+const FILES = ["./", "index.html", "config.js", "manifest.webmanifest", "icon.png",
+  "logo.png", "source-sans-400.woff2", "source-sans-600.woff2", "asap-condensed-700.woff2"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
 });

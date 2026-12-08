@@ -4,40 +4,48 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#0b2e4f">
+<meta name="theme-color" content="#2E3840">
 <title>FD Annual Meeting 2027</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon.png">
 <style>
-:root{--bg:#f4f6f9;--card:#fff;--ink:#14212e;--muted:#5d6b7a;--line:#e1e6ec;--brand:#0b2e4f;--accent:#0a7ea4}
-@media (prefers-color-scheme:dark){:root{--bg:#0e141b;--card:#18212b;--ink:#e8eef4;--muted:#9aa8b6;--line:#27333f;--accent:#4cc3e8}}
+@font-face{font-family:"Source Sans 3";font-weight:400;font-display:swap;src:url(source-sans-400.woff2) format("woff2")}
+@font-face{font-family:"Source Sans 3";font-weight:600 700;font-display:swap;src:url(source-sans-600.woff2) format("woff2")}
+@font-face{font-family:"Asap Condensed";font-weight:700;font-display:swap;src:url(asap-condensed-700.woff2) format("woff2")}
+/* Fast Dolphin Brand Book v1.0 */
+:root{color-scheme:light;--red:#E31B23;--steel:#455560;--charcoal:#2E3840;--cream:#F7F5F1;--line:#D0D4D7;--violet:#6C1E8B;
+--display:"Myriad Pro","Asap Condensed","Arial Narrow",sans-serif}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-header{background:var(--brand);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 16px 12px}
-header h1{margin:0;font-size:1.15rem}
-header p{margin:2px 0 0;font-size:.85rem;opacity:.8}
+body{margin:0;background:var(--cream);color:var(--steel);font:17px/1.45 "Source Sans 3","PT Sans",Calibri,Arial,sans-serif}
+header{background:var(--charcoal);color:#fff;text-align:center;padding:calc(26px + env(safe-area-inset-top)) 16px 18px;position:relative}
+header::before{content:"";position:absolute;left:0;right:0;top:env(safe-area-inset-top);height:6px;background:linear-gradient(90deg,var(--violet),var(--red) 70%)}
+header img{display:block;width:216px;height:72px;margin:0 auto 16px}
+header h1{margin:0;font:700 1.6rem/1.15 var(--display);font-stretch:condensed}
+header p{margin:3px 0 0;font-size:.9rem;color:var(--line)}
 main{max-width:640px;margin:0 auto;padding:12px 12px 40px}
-nav{position:sticky;top:0;z-index:2;background:var(--bg);display:flex;gap:6px;padding:8px 0}
-nav button{flex:1;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 2px;font:inherit;font-size:.85rem;line-height:1.2}
-nav button[aria-selected=true]{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600}
-.card{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--c,var(--line));border-radius:12px;padding:12px 14px;margin:8px 0}
+nav{position:sticky;top:0;z-index:2;background:var(--cream);display:flex;gap:6px;padding:8px 0}
+nav button{flex:1;min-height:50px;border:1px solid var(--line);background:#fff;color:var(--steel);border-radius:8px;padding:6px 2px;font:700 1rem/1.15 var(--display);font-stretch:condensed}
+nav button[aria-selected=true]{background:var(--red);border-color:var(--red);color:#fff}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:8px 0}
 .card.past{opacity:.55}
-.card.now{border-color:var(--accent);border-left-color:var(--c);box-shadow:0 0 0 2px var(--accent)}
-.time{font-size:.82rem;color:var(--muted);display:flex;justify-content:space-between;gap:8px}
-.card h3{margin:3px 0;font-size:1.02rem}
-.card p{margin:3px 0;font-size:.9rem;white-space:pre-line}
-.meta{color:var(--muted)}
-.tag{display:inline-block;border:1px solid currentColor;border-radius:99px;padding:0 8px;font-size:.72rem}
-.links a{display:inline-block;margin:6px 8px 0 0;padding:6px 12px;border:1px solid var(--accent);border-radius:8px;color:var(--accent);text-decoration:none;font-size:.85rem}
-h2{font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:16px 4px 4px}
+.card.now{border-left:4px solid var(--red)}
+.time{font-size:.88rem;display:flex;justify-content:space-between;gap:8px}
+.time span:last-child{font:700 .85rem var(--display);font-stretch:condensed;text-transform:uppercase;letter-spacing:.06em}
+.card h3{margin:3px 0;font:700 1.2rem/1.2 var(--display);font-stretch:condensed;color:var(--charcoal)}
+.card p{margin:3px 0;font-size:.95rem;white-space:pre-line}
+.meta b{font-weight:600;color:var(--charcoal)}
+.tag{display:inline-block;border:1px solid var(--steel);border-radius:99px;padding:0 9px;font-size:.78rem}
+.links a{display:inline-block;margin:8px 8px 0 0;padding:7px 18px;border:1.5px solid var(--red);border-radius:8px;color:var(--charcoal);font-weight:600;text-decoration:none;font-size:.92rem}
+h2{font:700 .95rem var(--display);font-stretch:condensed;text-transform:uppercase;letter-spacing:.08em;margin:18px 4px 4px;display:flex;align-items:center;gap:8px}
+h2::before{content:"";width:18px;height:3px;background:var(--red)}
 .center{text-align:center;padding:40px 16px}
 #gbtn{display:flex;justify-content:center;margin:20px 0;min-height:44px}
-.foot{text-align:center;color:var(--muted);font-size:.8rem;margin-top:20px}
-.foot button{background:none;border:0;color:var(--accent);font:inherit;text-decoration:underline;padding:6px}
+.foot{text-align:center;font-size:.85rem;margin-top:20px}
+.foot button{background:none;border:0;color:var(--steel);font:inherit;font-weight:600;text-decoration:underline;padding:6px 10px}
 </style>
 </head>
 <body>
-<header><h1>Fast Dolphin Annual Meeting 2027</h1><p id="sub"></p></header>
+<header><img src="logo.png" alt="Fast Dolphin. Great talent, better results." width="216" height="72"><h1>Annual Meeting 2027</h1><p id="sub"></p></header>
 <main id="app"></main>
 <script src="config.js"></script>
 <script>
@@ -45,7 +53,6 @@ h2{font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--mut
 "use strict";
 const cfg = window.FD_CONFIG || {};
 const app = document.getElementById("app"), sub = document.getElementById("sub");
-const COLORS = {session:"#2563eb",meal:"#ea8a0c",entertainment:"#a43bc4",logistics:"#64748b","work time":"#0f9488","free time":"#4ca64c"};
 const store = {
   get(){try{return JSON.parse(localStorage.getItem("fd27"))}catch(e){return null}},
   set(v){try{localStorage.setItem("fd27",JSON.stringify(v))}catch(e){}},
@@ -106,11 +113,10 @@ function card(e, n, showDay){
     el("h3",{},e.title),
     e.attendance && !/^all$/i.test(e.attendance) && el("span",{class:"tag"},e.attendance),
     e.description && el("p",{},e.description),
-    e.venue && el("p",{class:"meta"},"📍 "+e.venue),
-    e.dress && el("p",{class:"meta"},"👕 "+e.dress),
-    e.transport && el("p",{class:"meta"},"🚐 "+e.transport),
+    e.venue && el("p",{class:"meta"},el("b",{},"Where: "),e.venue),
+    e.dress && el("p",{class:"meta"},el("b",{},"Dress: "),e.dress),
+    e.transport && el("p",{class:"meta"},el("b",{},"Transport: "),e.transport),
     el("div",{class:"links"},links(e)));
-  c.style.setProperty("--c", COLORS[e.category.toLowerCase()] || "#64748b");
   return c;
 }
 
@@ -126,7 +132,7 @@ function render(){
   const nav = el("nav",{role:"tablist"},
     days.map(d => el("button",{role:"tab","aria-selected":tab===d,onclick:()=>{tab=d;render()}},
       dayFmt(d,{weekday:"short"}), el("br"), String(Number(d.slice(8))))),
-    el("button",{role:"tab","aria-selected":tab==="info",onclick:()=>{tab="info";render()}},"Info",el("br"),"ℹ️"));
+    el("button",{role:"tab","aria-selected":tab==="info",onclick:()=>{tab="info";render()}},"Info"));
 
   const top = [];
   const current = ev.filter(e => startOf(e) <= n && n < endOf(e));

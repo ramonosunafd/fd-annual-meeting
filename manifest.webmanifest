@@ -3,7 +3,7 @@
   "short_name": "FD 2027",
   "start_url": "./",
   "display": "browser",
-  "background_color": "#0b2e4f",
-  "theme_color": "#0b2e4f",
+  "background_color": "#2E3840",
+  "theme_color": "#2E3840",
   "icons": [{ "src": "icon.png", "sizes": "512x512", "type": "image/png" }]
 }
