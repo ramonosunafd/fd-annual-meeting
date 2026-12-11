@@ -127,11 +127,12 @@ function render(){
   const first = days[0], last = days[days.length-1], today = n.slice(0,10);
   sub.textContent = "Mexico City · " + dayFmt(first,{month:"short",day:"numeric"}) + "–" + dayFmt(last,{day:"numeric"}) + " · times are local";
   if (tab===null) tab = days.includes(today) ? today : first;
-  if (tab!=="info" && !days.includes(tab)) tab = first;
+  if (tab!=="info" && tab!=="rooms" && !days.includes(tab)) tab = first;
 
   const nav = el("nav",{role:"tablist"},
     days.map(d => el("button",{role:"tab","aria-selected":tab===d,onclick:()=>{tab=d;render()}},
       dayFmt(d,{weekday:"short"}), el("br"), String(Number(d.slice(8))))),
+    el("button",{role:"tab","aria-selected":tab==="rooms",onclick:()=>{tab="rooms";render()}},"Rooms"),
     el("button",{role:"tab","aria-selected":tab==="info",onclick:()=>{tab="info";render()}},"Info"));
 
   const top = [];
@@ -146,7 +147,13 @@ function render(){
   } else top.push(el("p",{class:"foot"},"That's a wrap. Thank you for joining!"));
 
   let body;
-  if (tab==="info"){
+  if (tab==="rooms"){
+    const rooms = state.rooms || [];
+    body = rooms.length ? [el("h2",{},"Room assignments"), ...rooms.map(r => el("article",{class:"card"},
+        el("div",{class:"time"},el("span",{},/^(tbd|)$/i.test(r.room)?"Room to be announced":"Room "+r.room)),
+        el("h3",{},r.people.join(" · "))))]
+      : [el("p",{class:"center"},"Room assignments coming soon.")];
+  } else if (tab==="info"){
     body = state.info.length ? state.info.map(i => el("article",{class:"card"},
         el("h3",{},i.topic), i.details && el("p",{},i.details),
         /^(https?:|tel:|mailto:)/i.test(i.link) && el("div",{class:"links"},el("a",{href:i.link,target:"_blank",rel:"noopener"},"Open"))))
@@ -171,7 +178,7 @@ async function call(body){
   return r.json();
 }
 function accept(d){
-  state = {session:d.session, events:d.events, info:d.info, fetched:Date.now()};
+  state = {session:d.session, events:d.events, info:d.info, rooms:d.rooms||[], fetched:Date.now()};
   store.set(state); notice = ""; lastFetch = Date.now(); render();
 }
 async function refresh(manual){
