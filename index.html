@@ -33,6 +33,12 @@ nav button[aria-selected=true]{background:var(--red);border-color:var(--red);col
 .time span:last-child{font:700 .85rem var(--display);font-stretch:condensed;text-transform:uppercase;letter-spacing:.06em}
 .card h3{margin:3px 0;font:700 1.2rem/1.2 var(--display);font-stretch:condensed;color:var(--charcoal)}
 .card p{margin:3px 0;font-size:.95rem;white-space:pre-line}
+.roomcard{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.roomcard h3{margin:0;flex:1;min-width:0}
+.roomcard .no{flex:none;min-width:58px;text-align:right;border-left:1px solid var(--line);padding-left:12px;display:flex;flex-direction:column;align-items:flex-end;line-height:1.05}
+.roomcard .no small{font:700 .62rem var(--display);font-stretch:condensed;text-transform:uppercase;letter-spacing:.08em;color:var(--steel)}
+.roomcard .no b{font:700 1.5rem var(--display);font-stretch:condensed;color:var(--charcoal)}
+.roomcard .no.tbd b{font-size:1.05rem;color:var(--steel);opacity:.7}
 .meta b{font-weight:600;color:var(--charcoal)}
 .tag{display:inline-block;border:1px solid var(--steel);border-radius:99px;padding:0 9px;font-size:.78rem}
 .links a{display:inline-block;margin:8px 8px 0 0;padding:7px 18px;border:1.5px solid var(--red);border-radius:8px;color:var(--charcoal);font-weight:600;text-decoration:none;font-size:.92rem}
@@ -41,7 +47,9 @@ h2::before{content:"";width:18px;height:3px;background:var(--red)}
 .center{text-align:center;padding:40px 16px}
 #gbtn{display:flex;justify-content:center;margin:20px 0;min-height:44px}
 .foot{text-align:center;font-size:.85rem;margin-top:20px}
-.foot button{background:none;border:0;color:var(--steel);font:inherit;font-weight:600;text-decoration:underline;padding:6px 10px}
+.foot button{background:none;border:0;color:var(--steel);font:inherit;font-weight:600;text-decoration:underline;padding:12px 16px;min-height:44px}
+.foot button:disabled{opacity:.55;text-decoration:none}
+.foot .flash{color:var(--charcoal);font-weight:600}
 </style>
 </head>
 <body>
@@ -58,7 +66,7 @@ const store = {
   set(v){try{localStorage.setItem("fd27",JSON.stringify(v))}catch(e){}},
   clear(){try{localStorage.removeItem("fd27")}catch(e){}}
 };
-let state = store.get(), tab = null, notice = "", lastFetch = 0;
+let state = store.get(), tab = null, notice = "", lastFetch = 0, busy = false, flash = "";
 
 function el(tag, attrs, ...kids){
   const n = document.createElement(tag);
@@ -149,9 +157,11 @@ function render(){
   let body;
   if (tab==="rooms"){
     const rooms = state.rooms || [];
-    body = rooms.length ? [el("h2",{},"Room assignments"), ...rooms.map(r => el("article",{class:"card"},
-        el("div",{class:"time"},el("span",{},/^(tbd|)$/i.test(r.room)?"Room to be announced":"Room "+r.room)),
-        el("h3",{},r.people.join(" · "))))]
+    body = rooms.length ? [el("h2",{},"Room assignments"), ...rooms.map(r => el("article",{class:"card roomcard"},
+        el("h3",{},r.people.join(" · ")),
+        /^(tbd|)$/i.test(r.room)
+          ? el("div",{class:"no tbd"},el("small",{},"Room"),el("b",{},"TBA"))
+          : el("div",{class:"no"},el("small",{},"Room"),el("b",{},r.room))))]
       : [el("p",{class:"center"},"Room assignments coming soon.")];
   } else if (tab==="info"){
     body = state.info.length ? state.info.map(i => el("article",{class:"card"},
@@ -167,8 +177,8 @@ function footer(){
   const when = new Date(state.fetched).toLocaleString("en-US",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"});
   return el("div",{class:"foot"},
     notice && el("p",{},notice),
-    el("p",{},"Last updated "+when),
-    el("button",{onclick:()=>refresh(true)},"Refresh"),
+    flash ? el("p",{class:"flash"},flash) : el("p",{},"Last updated "+when),
+    el("button",busy?{onclick:()=>refresh(true),disabled:"disabled"}:{onclick:()=>refresh(true)},busy?"Refreshing…":"Refresh"),
     el("button",{onclick:signOut},"Sign out"));
 }
 
@@ -182,15 +192,25 @@ function accept(d){
   store.set(state); notice = ""; lastFetch = Date.now(); render();
 }
 async function refresh(manual){
-  if (!state || !state.session) return;
+  if (!state || !state.session || busy) return;
   if (!manual && Date.now()-lastFetch < 60000) return;
   lastFetch = Date.now();
+  if (manual){ busy = true; flash = ""; render(); }
+  let ok = false;
   try{
     const d = await call({session:state.session});
-    if (d.ok) return accept(d);
-    if (d.error==="auth"){ store.clear(); state = null; return signIn("Please sign in again."); }
-    notice = "Couldn't update. Showing the saved program.";
+    if (d.ok){
+      state = {session:d.session, events:d.events, info:d.info, rooms:d.rooms||[], fetched:Date.now()};
+      store.set(state); notice = ""; ok = true;
+    } else if (d.error==="auth"){
+      busy = false; store.clear(); state = null; return signIn("Please sign in again.");
+    } else notice = "Couldn't update. Showing the saved program.";
   }catch(e){ notice = "No connection. Showing the saved program."; }
+  busy = false;
+  if (manual && ok){
+    flash = "Up to date. Updated just now.";
+    setTimeout(()=>{ flash = ""; if (state) render(); }, 4000);
+  }
   render();
 }
 function signOut(){
